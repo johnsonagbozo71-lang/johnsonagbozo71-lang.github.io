@@ -1,0 +1,25 @@
+<html>
+<head><title>My Calculator</title></head>
+<body style="text-align:center; font-family:Arial; margin-top:50px; background:#f0f0f0;">
+<h1>Johnson's Calculator 🧮</h1>
+<input id="a" type="number" placeholder="First number" style="padding:10px; font-size:18px;"><br><br>
+<input id="b" type="number" placeholder="Second number" style="padding:10px; font-size:18px;"><br><br>
+<button onclick="calc('+')" style="padding:10px 20px; font-size:20px;">+</button>
+<button onclick="calc('-')" style="padding:10px 20px; font-size:20px;">-</button>
+<button onclick="calc('*')" style="padding:10px 20px; font-size:20px;">x</button>
+<button onclick="calc('/')" style="padding:10px 20px; font-size:20px;">÷</button>
+<h2 id="result">Result will show here</h2>
+<script>
+function calc(op){
+let x = Number(document.getElementById('a').value);
+let y = Number(document.getElementById('b').value);
+let r = 0;
+if(op=='+') r = x+y;
+if(op=='-') r = x-y;
+if(op=='*') r = x*y;
+if(op=='/') r = x/y;
+document.getElementById('result').innerText = "Result = " + r;
+}
+</script>
+</body>
+</html>
