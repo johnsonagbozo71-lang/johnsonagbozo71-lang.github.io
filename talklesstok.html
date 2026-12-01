@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalklessTok</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:white;overflow:hidden}
+header{display:flex;justify-content:space-between;padding:12px 15px;position:fixed;top:0;width:100%;z-index:10;background:linear-gradient(black,transparent)}
+header b{font-size:22px} header b span{color:#fe2c55}
+.tabs{display:flex;gap:15px}
+.video{height:100vh;width:100%;position:relative;display:none;align-items:flex-end;justify-content:space-between;padding:70px 12px 70px}
+.video.active{display:flex}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.left{max-width:75%}
+.left b{display:block;margin-bottom:5px}
+.left p{font-size:14px;line-height:1.4;margin-bottom:8px}
+.left span{background:rgba(255,255,255,.2);padding:4px 8px;border-radius:15px;font-size:12px}
+.right{display:flex;flex-direction:column;gap:18px;text-align:center;font-size:12px}
+.right div{font-size:28px}
+.right button{font-size:26px;background:none;border:none}
+.right button.liked{color:#fe2c55}
+.bottom{position:fixed;bottom:0;width:100%;display:flex;justify-content:space-around;background:black;padding:12px;border-top:1px solid #222;font-size:13px}
+.bottom b{font-size:22px}
+.upload{background:white;color:black;padding:2px 10px;border-radius:6px;font-size:20px}
+</style>
+</head>
+<body>
+<header><b>talkless<span>tok</span></b><div class="tabs"><span>Following</span><b style="border-bottom:2px solid white">For You</b></div><span>🔍</span></header>
+
+<div id="videos">
+<div class="video active"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><div class="left"><b>@ypc_talkless</b><p>Accra vibes! 🇬🇭 Who knows this song? 🔥 #ghana #accra #fyp</p><span>🎵 Original sound - YPC</span></div><div class="right"><div>👤</div><button onclick="like(this)">❤️</button><span class="c">12.4K</span><div>💬</div><span>1,203</span><div>↗️</div><span>3.2K</span></div></div>
+
+<div class="video"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800"><div class="left"><b>@ama_dance</b><p>New dance challenge! Try this 💃🔥 #dance #challenge</p><span>🎵 Afrobeats Mix</span></div><div class="right"><div>👤</div><button onclick="like(this)">❤️</button><span class="c">8.9K</span><div>💬</div><span>856</span><div>↗️</div><span>1.1K</span></div></div>
+
+<div class="video"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800"><div class="left"><b>@dj_talkless</b><p>DJ set in Kumasi was CRAZY! 🎧🔥</p><span>🎵 DJ Talkless Live</span></div><div class="right"><div>👤</div><button onclick="like(this)">❤️</button><span class="c">25K</span><div>💬</div><span>2,400</span><div>↗️</div><span>9K</span></div></div>
+</div>
+
+<div class="bottom"><span>🏠 Home</span><span>👥 Friends</span><span class="upload">+</span><span>💬 Inbox</span><span>👤 Me</span></div>
+
+<script>
+let idx=0;let vids=document.querySelectorAll('.video');
+let startY=0;
+document.addEventListener('touchstart',e=>startY=e.touches[0].clientY);
+document.addEventListener('touchend',e=>{let dy=e.changedTouches[0].clientY-startY;if(dy<-50)next();if(dy>50)prev()});
+document.addEventListener('wheel',e=>{if(e.deltaY>0)next();else prev()});
+function next(){vids[idx].classList.remove('active');idx=(idx+1)%vids.length;vids[idx].classList.add('active')}
+function prev(){vids[idx].classList.remove('active');idx=(idx-1+vids.length)%vids.length;vids[idx].classList.add('active')}
+function like(b){b.classList.toggle('liked');let s=b.nextElementSibling;let n=parseFloat(s.innerText);s.innerText=b.classList.contains('liked')?(n+0.1).toFixed(1)+'K':(n-0.1).toFixed(1)+'K'}
+</script>
+</body>
+</html>
