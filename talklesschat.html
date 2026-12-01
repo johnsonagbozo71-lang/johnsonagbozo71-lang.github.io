@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalklessChat</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#efeae2}
+header{background:#075e54;color:white;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:22px}
+.tabs{display:flex;background:#075e54;color:white}
+.tabs div{flex:1;text-align:center;padding:10px;font-size:14px;opacity:.7}
+.tabs div.active{opacity:1;border-bottom:3px solid white}
+.search{background:white;margin:8px;padding:10px;border-radius:8px;color:gray;font-size:14px}
+.chat{display:flex;gap:12px;background:white;padding:12px;border-bottom:1px solid #eee;cursor:pointer}
+.chat img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.chat-info{flex:1}
+.chat-info div{display:flex;justify-content:space-between}
+.chat-info small{color:gray}
+.unread{background:#25d366;color:white;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+.chat-window{display:none;flex-direction:column;height:100vh;background:#ece5dd}
+.chat-header{background:#075e54;color:white;padding:12px;display:flex;gap:10px;align-items:center}
+.chat-header img{width:35px;height:35px;border-radius:50%}
+.msgs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:75%;padding:9px 12px;border-radius:10px;font-size:15px}
+.me{background:#dcf8c6;align-self:flex-end}
+.other{background:white;align-self:flex-start}
+.inputbar{display:flex;gap:8px;padding:8px;background:white}
+.inputbar input{flex:1;padding:11px;border-radius:25px;border:none;background:#f0f0f0}
+.inputbar button{background:#25d366;color:white;border:none;width:45px;height:45px;border-radius:50%;font-size:20px}
+</style>
+</head>
+<body>
+<div id="list">
+<header><h1>TalklessChat</h1><span>📷 ⋮</span></header>
+<div class="tabs"><div>CHATS</div><div>STATUS</div><div>CALLS</div></div>
+<div class="search">🔍 Search or start new chat</div>
+<div id="chatList"></div>
+</div>
+
+<div id="window" class="chat-window">
+<div class="chat-header"><span onclick="back()" style="font-size:22px;cursor:pointer">←</span><img id="wImg"><div><b id="wName"></b><div style="font-size:12px;opacity:.8">online</div></div></div>
+<div class="msgs" id="msgs"></div>
+<div class="inputbar"><input id="msgInput" placeholder="Message"><button onclick="send()">➤</button></div>
+</div>
+
+<script>
+let chats=[
+{name:"Ama Serwaa",img:"https://i.pravatar.cc/100?img=47",last:"See my new photo 🔥",time:"10:42",unread:3,msgs:[["other","Hey Talkless!"],["other","See my new photo 🔥"],["me","Wow, nice!"]]},
+{name:"Kwame Mensah",img:"https://i.pravatar.cc/100?img=12",last:"Bro, game tonight?",time:"09:15",unread:1,msgs:[["other","Bro, game tonight?"],["me","Yes! 8pm"]]},
+{name:"YPC Family Group",img:"https://i.pravatar.cc/100?img=32",last:"Mama: Come home early",time:"Yesterday",unread:0,msgs:[["other","Mama: Come home early"],["me","Okay mama"]]},
+{name:"DJ Talkless",img:"https://i.pravatar.cc/100?img=59",last:"New beat is ready 🎧",time:"Yesterday",unread:0,msgs:[["other","New beat is ready 🎧"]]},
+{name:"Accra Boys 🇬🇭",img:"https://i.pravatar.cc/100?img=68",last:"Who dey go beach?",time:"Mon",unread:5,msgs:[["other","Who dey go beach?"]]}
+];
+let current=0;
+function renderList(){document.getElementById('chatList').innerHTML=chats.map((c,i)=>`<div class="chat" onclick="openChat(${i})"><img src="${c.img}"><div class="chat-info"><div><b>${c.name}</b><small>${c.time}</small></div><div><small>${c.last}</small>${c.unread?`<span class="unread">${c.unread}</span>`:''}</div></div></div>`).join('')}
+function openChat(i){current=i;let c=chats[i];document.getElementById('list').style.display='none';let w=document.getElementById('window');w.style.display='flex';document.getElementById('wName').innerText=c.name;document.getElementById('wImg').src=c.img;renderMsgs()}
+function renderMsgs(){document.getElementById('msgs').innerHTML=chats[current].msgs.map(m=>`<div class="msg ${m[0]=='me'?'me':'other'}">${m[1]}</div>`).join('')}
+function back(){document.getElementById('window').style.display='none';document.getElementById('list').style.display='block'}
+function send(){let v=document.getElementById('msgInput').value;if(!v)return;chats[current].msgs.push(["me",v]);chats[current].last=v;document.getElementById('msgInput').value='';renderMsgs();setTimeout(()=>{chats[current].msgs.push(["other","Okay, I see 😂🔥"]);renderMsgs()},1000)}
+renderList();
+</script>
+</body>
+</html>
