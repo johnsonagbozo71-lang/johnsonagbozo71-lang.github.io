@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Johnson Games Hub</title>
+<style>
+body { font-family: Arial; text-align: center; background: #111; color: white; padding: 20px; }
+h1 { color: #FFD700; }
+.game { background: #222; padding: 20px; margin: 20px auto; border-radius: 15px; max-width: 400px; }
+button { padding: 10px 15px; margin: 5px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>🎮 Johnson Games Hub</h1>
+<p>Pick a game and play!</p>
+
+<div class="game">
+<h2>Game 1: Guessing Game</h2>
+<p>Guess a number 1-10</p>
+<input type="number" id="guess" placeholder="Enter number">
+<button onclick="checkGuess()">Check</button>
+<p id="guessResult"></p>
+</div>
+
+<div class="game">
+<h2>Game 2: Rock Paper Scissors</h2>
+<button onclick="play('Rock')">🪨 Rock</button>
+<button onclick="play('Paper')">📄 Paper</button>
+<button onclick="play('Scissors')">✂️ Scissors</button>
+<p id="rpsResult"></p>
+</div>
+
+<div class="game">
+<h2>Game 3: Coin Flip</h2>
+<button onclick="flip()">Flip Coin 🪙</button>
+<p id="coinResult"></p>
+</div>
+
+<script>
+let secret = Math.floor(Math.random()*10)+1;
+function checkGuess(){
+  let g = document.getElementById('guess').value;
+  if(g == secret) document.getElementById('guessResult').innerText = "You win! 🎉 It was " + secret;
+  else document.getElementById('guessResult').innerText = "Nope, try again!";
+}
+function play(user){
+  let choices = ['Rock','Paper','Scissors'];
+  let computer = choices[Math.floor(Math.random()*3)];
+  let outcome = '';
+  if(user === computer) outcome = "Draw!";
+  else if((user==='Rock'&&computer==='Scissors') || (user==='Paper'&&computer==='Rock') || (user==='Scissors'&&computer==='Paper')) outcome = "You win! 🎉";
+  else outcome = "Computer wins! 😅";
+  document.getElementById('rpsResult').innerText = "You: " + user + " | Computer: " + computer + " - " + outcome;
+}
+function flip(){
+  let r = Math.random() < 0.5 ? "Heads" : "Tails";
+  document.getElementById('coinResult').innerText = "It landed on: " + r;
+}
+</script>
+
+</body>
+</html>
