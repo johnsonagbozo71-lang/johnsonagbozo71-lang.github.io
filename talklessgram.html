@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalklessGram</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #eee;position:sticky;top:0;background:white;z-index:10}
+header h1{font-family:cursive;font-size:24px}
+.profile{display:flex;gap:15px;padding:15px;align-items:center}
+.profile img{width:80px;height:80px;border-radius:50%;border:3px solid #d62976;object-fit:cover}
+.stats{display:flex;gap:18px;text-align:center;font-size:14px}
+.bio{padding:0 15px 15px;font-size:14px;line-height:1.4}
+.btns{display:flex;gap:8px;padding:0 15px 15px}
+.btns button{flex:1;padding:8px;border:none;border-radius:8px;background:#efefef;font-weight:bold}
+.btns button.follow{background:#0095f6;color:white}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:10px 15px}
+.story{text-align:center;font-size:11px}
+.story img{width:60px;height:60px;border-radius:50%;border:3px solid #d62976;object-fit:cover}
+.tabs{display:flex;border-top:1px solid #eee}
+.tabs div{flex:1;text-align:center;padding:10px;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.post{border-top:1px solid #eee;padding:10px 0}
+.post-head{display:flex;gap:10px;align-items:center;padding:0 12px 10px}
+.post-head img{width:35px;height:35px;border-radius:50%}
+.post img.main{width:100%}
+.actions{display:flex;gap:12px;padding:10px 12px;font-size:22px}
+.actions button{border:none;background:none;font-size:22px}
+.actions button.liked{color:#ff3040}
+.likes{padding:0 12px;font-weight:bold;font-size:14px}
+.caption{padding:5px 12px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>TalklessGram</h1><span>❤️ 💬</span></header>
+<div class="profile"><img src="https://i.pravatar.cc/150?img=12"><div class="stats"><div><b>128</b><br>Posts</div><div><b>12.4K</b><br>Followers</div><div><b>312</b><br>Following</div></div></div>
+<div class="bio"><b>YPC Talkless 🇬🇭</b><br>Accra • Music • Games • Vibes 🔥<br>CEO of TalklessGram<br>👇 My links</div>
+<div class="btns"><button class="follow" onclick="this.innerText=this.innerText=='Follow'?'Following':'Follow'">Follow</button><button>Message</button></div>
+
+<div class="stories"><div class="story"><img src="https://i.pravatar.cc/100?img=47"><br>Ama</div><div class="story"><img src="https://i.pravatar.cc/100?img=32"><br>Kwame</div><div class="story"><img src="https://i.pravatar.cc/100?img=5"><br>DJ</div><div class="story"><img src="https://i.pravatar.cc/100?img=68"><br>Accra</div><div class="story"><img src="https://i.pravatar.cc/100?img=59"><br>Beach</div></div>
+
+<div class="post"><div class="post-head"><img src="https://i.pravatar.cc/100?img=12"><b>ypc_talkless</b></div><img class="main" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800"><div class="actions"><button onclick="like(this)">🤍</button><span>💬</span><span>↗️</span></div><div class="likes"><span>1,248</span> likes</div><div class="caption"><b>ypc_talkless</b> Accra beach day! 🇬🇭🔥 Who is coming next time?</div></div>
+
+<div class="tabs"><div>▦</div><div>🎬</div><div>👤</div></div>
+<div class="grid">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=400"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400">
+</div>
+
+<script>
+function like(b){let liked=b.classList.toggle('liked');b.innerText=liked?'❤️':'🤍';let l=b.parentElement.nextElementSibling.querySelector('span');let n=parseInt(l.innerText.replace(',',''));l.innerText=(liked?n+1:n-1).toLocaleString()}
+</script>
+</body>
+</html>
