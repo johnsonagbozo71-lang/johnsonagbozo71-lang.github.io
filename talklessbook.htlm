@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalklessBook</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f2f5}
+header{background:#1877f2;color:white;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:24px}
+header input{padding:8px;border-radius:20px;border:none;width:45%}
+nav{display:flex;gap:8px;overflow-x:auto;background:white;padding:8px;white-space:nowrap}
+nav span{background:#e4e6eb;padding:7px 14px;border-radius:20px;font-size:13px}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:10px}
+.story{min-width:110px;height:170px;border-radius:12px;background:linear-gradient(#1877f2,#00c6ff);color:white;padding:10px;display:flex;align-items:flex-end;font-weight:bold}
+.story:nth-child(2){background:linear-gradient(#ff416c,#ff4b2b)}
+.story:nth-child(3){background:linear-gradient(#11998e,#38ef7d)}
+.story:nth-child(4){background:linear-gradient(#8e2de2,#4a00e0)}
+.post-box{background:white;margin:0 10px 10px;padding:12px;border-radius:10px;display:flex;gap:10px;align-items:center}
+.post-box img,.post img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.post-box input{flex:1;background:#f0f2f5;border:none;padding:10px;border-radius:20px}
+.post{background:white;margin:10px;border-radius:10px;padding:12px}
+.post-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.post-head b{display:block}
+.post-head small{color:gray}
+.post p{margin-bottom:10px;line-height:1.5}
+.post-img{width:100%;border-radius:10px;margin-bottom:10px}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #eee;padding-top:10px}
+.actions button{border:none;background:none;font-size:15px;cursor:pointer}
+.actions button.liked{color:#1877f2;font-weight:bold}
+.comments{margin-top:10px;display:none}
+.comments input{width:100%;padding:8px;border-radius:20px;border:1px solid #ddd;margin-top:5px}
+</style>
+</head>
+<body>
+<header><h1>talklessbook</h1><input placeholder="Search TalklessBook"><span>👤</span></header>
+<nav><span>🏠 Home</span><span>👥 Friends</span><span>🎬 Reels</span><span>🏪 Marketplace</span><span>👨‍👩‍👧 Groups</span></nav>
+
+<div class="stories">
+<div class="story">+ Your Story</div><div class="story">Kwame 🇬🇭</div><div class="story">Ama 💃</div><div class="story">YPC 🔥</div>
+</div>
+
+<div class="post-box"><img src="https://i.pravatar.cc/100?img=12"><input id="postInput" placeholder="What's on your mind, Talkless?"><button onclick="addPost()" style="background:#1877f2;color:white;border:none;padding:9px 14px;border-radius:20px">Post</button></div>
+
+<div id="feed">
+<div class="post">
+<div class="post-head"><img src="https://i.pravatar.cc/100?img=32"><div><b>YPC Talkless</b><small>Accra, Ghana • Just now</small></div></div>
+<p>Welcome to TalklessBook! 🔥 This is MY Facebook. Like, comment and post! Who is in Accra? 🇬🇭</p>
+<img class="post-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800">
+<div class="actions"><button onclick="like(this)">👍 Like (<span>124</span>)</button><button onclick="toggleC(this)">💬 Comment</button><button>↗️ Share</button></div>
+<div class="comments"><p><b>Ama:</b> This is fire! 🔥</p><input placeholder="Write a comment..."></div>
+</div>
+
+<div class="post">
+<div class="post-head"><img src="https://i.pravatar.cc/100?img=5"><div><b>Ama Serwaa</b><small>2 hrs ago</small></div></div>
+<p>New music dropping soon! Who wants to hear it first? 🎵🎤</p>
+<div class="actions"><button onclick="like(this)">👍 Like (<span>89</span>)</button><button onclick="toggleC(this)">💬 Comment</button><button>↗️ Share</button></div>
+<div class="comments"><input placeholder="Write a comment..."></div>
+</div>
+</div>
+
+<script>
+function like(btn){let s=btn.querySelector('span');let n=parseInt(s.innerText);if(btn.classList.contains('liked')){s.innerText=n-1;btn.classList.remove('liked')}else{s.innerText=n+1;btn.classList.add('liked')}}
+function toggleC(btn){let c=btn.parentElement.nextElementSibling;c.style.display=c.style.display=='block'?'none':'block'}
+function addPost(){let v=document.getElementById('postInput').value;if(!v)return;let d=document.createElement('div');d.className='post';d.innerHTML=`<div class="post-head"><img src="https://i.pravatar.cc/100?img=12"><div><b>You</b><small>Just now</small></div></div><p>${v}</p><div class="actions"><button onclick="like(this)">👍 Like (<span>0</span>)</button><button onclick="toggleC(this)">💬 Comment</button><button>↗️ Share</button></div><div class="comments"><input placeholder="Write a comment..."></div>`;document.getElementById('feed').prepend(d);document.getElementById('postInput').value=''}
+</script>
+</body>
+</html>
